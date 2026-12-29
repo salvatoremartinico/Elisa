@@ -1,0 +1,12 @@
+{
+    "assistant_name": "Elisa",
+    "wake_word": "Hey Elisa",
+    "language": "it-IT",
+    "activation_mode": "keyword",
+    "llm": {
+        "engine_path": "bin/llama/llama-server",
+        "model_path": "models/qwen2.5-3b-instruct-q4_k_m.gguf",
+        "port": 8080,
+        "context_tokens": 2048
+    }
+}
