@@ -3,6 +3,7 @@ import json
 import pathlib
 from core.brain import Brain
 from core.server_manager import ServerManager  
+from audio.speech_to_text import SpeechToText
 
 HOST = "localhost"
 
@@ -33,7 +34,7 @@ if __name__ == "__main__":
     manager.start_server()
     try:
         if manager.wait_for_server():
-          
+            ears = SpeechToText(lang=config["language"]) 
             brain = Brain(system_prompt=system_prompt, port=config["llm"]["port"], host=HOST)
             print("Elisa è pronta!")
             time.sleep(5)

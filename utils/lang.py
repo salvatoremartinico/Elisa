@@ -56,4 +56,5 @@ class Lang:
 
         lang = lang.replace("_", "-")
         return lang.split("-")[0].lower() if short else lang
+
     
