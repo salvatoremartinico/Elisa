@@ -28,7 +28,7 @@ class SpeechToText:
         try:
             with wave.open(str(path), "rb") as wf:
                 channels = wf.getnchannels()
-                sample_width = wf.getsampwidth()
+                sample_width = wf.getsampwidth()#è la dimensione in byte del singolo campione (per un singolo canale)
                 sample_rate = wf.getframerate()
                 n_frames = wf.getnframes()
                 frames = wf.readframes(n_frames)
@@ -43,6 +43,8 @@ class SpeechToText:
             2: np.int16,
             4: np.int32,
         }
+        #in base al sample_width (1,2,4 byte) scelgo il tipo di dato numpy corrispondente
+        #1 byte -> np.uint8, 2 byte -> np.int16, 4 byte -> np.int32
         dtype = dtype_map.get(sample_width)
         if dtype is None:
             raise AudioLoadError(f"Sample width WAV non supportato ({sample_width} byte) in '{path}'")
@@ -52,9 +54,10 @@ class SpeechToText:
         if channels > 1:
             audio = audio.reshape(-1, channels).mean(axis=1)
 
-        if sample_width == 1:
+        if sample_width == 1: #se sono 8 bit, i valori vanno da 0 a 255, quindi li normalizzo in float32 tra -1 e 1
+            # Sottraendo 128.0 -> l'intervallo passa da [0, 255] a [-128, +127] (silenzio = 0.0)
             audio = (audio.astype(np.float32) - 128.0) / 128.0
-        else:
+        else: #Per i formati con segno (16 bit int16 o 32 bit int32), vanno gia da -128 a 128 ed il silenzio è già a 0
             max_val = float(np.iinfo(dtype).max)
             audio = audio.astype(np.float32) / max_val
 
