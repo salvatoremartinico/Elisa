@@ -36,7 +36,7 @@ class Lang:
         lang: str | None = None
 
         if sys.platform == "win32":
-            lang = _get_windows_ui_language()
+            lang = Lang._get_windows_ui_language()
         else:
             for var in ("LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"):
                 val = os.environ.get(var)
