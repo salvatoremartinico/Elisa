@@ -34,7 +34,13 @@ if __name__ == "__main__":
     manager.start_server()
     try:
         if manager.wait_for_server():
-            ears = SpeechToText(lang=config["language"]) 
+            ears = SpeechToText(lang=config["language"])
+            testo = ears.transcribe("prova.wav")
+            print(testo)
+            brain = Brain(system_prompt=system_prompt, port=config["llm"]["port"], host=HOST)
+            print("Elisa è pronta!")
+            if testo:
+                print(f"Elisa: {brain.ask(testo)}")
             brain = Brain(system_prompt=system_prompt, port=config["llm"]["port"], host=HOST)
             print("Elisa è pronta!")
             time.sleep(5)
