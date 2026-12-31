@@ -1,5 +1,5 @@
 from faster_whisper import WhisperModel
-from ..language import Lang
+from language.lang import Lang
 
 class SpeechToText:
     def __init__(self, model_size="small", device="cuda", compute_type="int8_float16",lang=""):
